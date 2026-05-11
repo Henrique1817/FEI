@@ -1,0 +1,1 @@
+Repositories, consiste em uma pasta com arquivos únicos e destinados ao consumo e atulização direta com o banco de dados

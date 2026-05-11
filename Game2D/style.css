@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d1117; /* Fundo escuro imitando interior de gabinete */
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#game-container {
+    box-shadow: 0 0 20px rgba(46, 160, 67, 0.4);
+    border: 2px solid #2ea043; /* Borda verde placa-mãe */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    background-color: #0b1c11; /* Verde bem escuro para o fundo da placa */
+}
