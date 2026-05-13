@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
@@ -12,6 +13,27 @@ const socialTechCriteria = [
   "Replicabilidade",
   "Impacto social",
 ];
+
+const featuredProjects = [
+  {
+    title: "Esporte e Educação",
+    image: "/Esporte_e_Educação_202605061316.jpeg",
+    alt: "Estudante-atleta estudando na biblioteca com material escolar e basquete",
+    caption: "Acadêmicos e esporte lado a lado para formar cidadãos completos.",
+  },
+  {
+    title: "Reforço Comunitário",
+    image: "/Reforço_Comunitário_202605061319.jpeg",
+    alt: "Grupo celebrando marco de recuperação em horta comunitária",
+    caption: "Apoio mútuo e fortalecimento de vínculos nas comunidades atendidas.",
+  },
+  {
+    title: "Eventos Solidários",
+    image: "/Substituir_patrocinador_por_Asas._202605061319.jpeg",
+    alt: "Participantes da caminhada solidária Asas do Esporte no parque",
+    caption: "Mobilização e arrecadação em eventos que unem esporte e solidariedade.",
+  },
+] as const;
 
 export default function InstitutionalLanding() {
   const scope = useRef<HTMLDivElement>(null);
@@ -41,14 +63,6 @@ export default function InstitutionalLanding() {
         yoyo: true,
         ease: "sine.inOut",
         stagger: 0.2,
-      });
-
-      gsap.to("[data-loop='pulse']", {
-        opacity: 0.65,
-        duration: 1.6,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
       });
     },
     { scope }
@@ -164,25 +178,23 @@ export default function InstitutionalLanding() {
         <section data-animate="fade-up" className="space-y-5">
           <h2 className="text-3xl font-bold tracking-tight text-ink">Projetos em destaque</h2>
           <div className="grid gap-5 md:grid-cols-3">
-            {["Esporte e Educação", "Reforço Comunitário", "Eventos Solidários"].map((title) => (
+            {featuredProjects.map(({ title, image, alt, caption }) => (
               <article
                 key={title}
                 data-loop="float"
                 className="group rounded-2xl border border-slate-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-[0_24px_40px_-30px_rgba(20,83,45,0.55)]"
               >
                 <div className="relative mb-4 h-36 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                  <div
-                    data-loop="pulse"
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(34,197,94,0.25),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(20,83,45,0.25),transparent_40%)]"
+                  <Image
+                    src={image}
+                    alt={alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition duration-300 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                    Placeholder de imagem
-                  </div>
                 </div>
                 <h3 className="text-base font-semibold text-ink">{title}</h3>
-                <p className="mt-2 text-sm text-muted">
-                  Espaço reservado para imagem real do projeto social com impacto da ONG.
-                </p>
+                <p className="mt-2 text-sm text-muted">{caption}</p>
               </article>
             ))}
           </div>

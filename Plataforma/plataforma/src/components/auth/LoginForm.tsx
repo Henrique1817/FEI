@@ -37,13 +37,19 @@ export default function LoginForm() {
     }
 
     setMessage("Login realizado com sucesso. Redirecionando...");
-    
-    // Check user profile
+
+    const { data: userData } = await supabase.auth.getUser();
+    const userId = userData.user?.id;
+    if (!userId) {
+      router.push("/auth/completar-perfil");
+      return;
+    }
+
     const { data: profile } = await supabase
       .from("user_profiles")
       .select("role, is_profile_complete")
-      .eq("id", (await supabase.auth.getUser()).data.user?.id)
-      .maybeSingle();
+      .eq("id", userId)
+      .maybeSingle<{ role: "empresa" | "voluntario"; is_profile_complete: boolean }>();
 
     if (!profile || !profile.is_profile_complete) {
       router.push("/auth/completar-perfil");

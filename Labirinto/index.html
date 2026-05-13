@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Para níveis em inglês no HUD e no menu: lang="en" ou lang="en-US" -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -21,21 +22,25 @@
                 <span>DIFICULDADE:</span>
                 <span id="diff-display">FÁCIL</span>
             </div>
-            <button id="btn-quit" class="pixel-btn">SAIR</button>
+            <div class="hud-actions">
+                <button type="button" id="btn-fullscreen" class="pixel-btn hud-action-btn" title="Tela cheia">⛶</button>
+                <button type="button" id="btn-quit" class="pixel-btn hud-action-btn">SAIR</button>
+            </div>
         </div>
 
         <canvas id="gameCanvas"></canvas>
 
         <!-- Menu Inicial -->
         <div id="main-menu" class="overlay">
-            <h1>LABIRINTO MUTANTE</h1>
+            <h1>PIXEL MAZE</h1>
             <p>Fuja antes que as paredes mudem!</p>
             <div class="menu-options">
                 <label for="difficulty">Nível:</label>
                 <select id="difficulty" class="pixel-select">
-                    <option value="easy">Fácil (5 min, Pequeno)</option>
-                    <option value="medium">Médio (3:30 min, Médio)</option>
-                    <option value="hard">Difícil (2 min, Grande)</option>
+                    <option value="easy">Fácil (4 min, Pequeno)</option>
+                    <option value="medium">Médio (3 min, Médio)</option>
+                    <option value="hard">Difícil (1:45, Grande)</option>
+                    <option value="impossible">Impossível (2 min, visão curta)</option>
                 </select>
             </div>
             <button id="btn-start" class="pixel-btn highlight">JOGAR</button>

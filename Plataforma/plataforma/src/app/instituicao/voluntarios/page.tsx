@@ -136,7 +136,11 @@ export default function VoluntariosPage() {
                       <div>
                         <div className="font-semibold text-slate-900 flex items-center gap-1.5">
                           {voluntario.name}
-                          {voluntario.verified && <BadgeCheck className="w-4 h-4 text-blue-500" title="Perfil Verificado" />}
+                          {voluntario.verified && (
+                            <span className="inline-flex" title="Perfil verificado">
+                              <BadgeCheck className="h-4 w-4 text-blue-500" aria-hidden />
+                            </span>
+                          )}
                         </div>
                         <div className="text-sm text-slate-500">{voluntario.email}</div>
                       </div>

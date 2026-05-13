@@ -6,6 +6,8 @@ import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 import { useRouter } from "next/navigation";
 import { Building2 } from "lucide-react";
 
+type ProfileRoleRow = { role: "empresa" | "voluntario" };
+
 export default function InstituicaoLayout({ children }: { children: ReactNode }) {
   const supabase = getSupabaseBrowserClient();
   const router = useRouter();
@@ -26,7 +28,7 @@ export default function InstituicaoLayout({ children }: { children: ReactNode })
         .from("user_profiles")
         .select("role")
         .eq("id", userData.user.id)
-        .maybeSingle();
+        .maybeSingle<ProfileRoleRow>();
 
       if (!profile || profile.role !== "empresa") {
         router.push("/trilha"); // Redireciona não-empresas para fora

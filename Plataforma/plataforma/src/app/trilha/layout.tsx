@@ -7,6 +7,8 @@ import Link from "next/link";
 import { Map, Trophy, User, LogOut } from "lucide-react";
 import { clsx } from "clsx";
 
+type ProfileRoleRow = { role: "empresa" | "voluntario" };
+
 export default function TrilhaLayout({ children }: { children: ReactNode }) {
   const supabase = getSupabaseBrowserClient();
   const router = useRouter();
@@ -28,7 +30,7 @@ export default function TrilhaLayout({ children }: { children: ReactNode }) {
         .from("user_profiles")
         .select("role")
         .eq("id", userData.user.id)
-        .maybeSingle();
+        .maybeSingle<ProfileRoleRow>();
 
       if (!profile || profile.role !== "voluntario") {
         router.push("/instituicao");
